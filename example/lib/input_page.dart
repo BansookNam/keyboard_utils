@@ -94,13 +94,13 @@ class _InputPageState extends State<InputPage> {
             Container(
               margin: const EdgeInsets.only(bottom: 30),
               child: Text(
-                '当前顶部安全距离：$tempSafeTopHeight'
-                '\n当前底部安全距离：$tempSafeBottomHeight'
-                '\n当前底部距离：$viewPaddingBottom'
-                '\n软键盘是否开启: ${_keyboardUtils.isKeyboardOpen}'
-                '\n软键盘高度: $viewInsetsBottom'
-                '\n屏幕密度: $devicePixelRatio'
-                '\n动态软键盘高度: $tempKeyBoardHeight',
+                '현재 최고 안전 거리: $tempSafeTopHeight'
+                '\n현재 하단 안전 거리: $tempSafeBottomHeight'
+                '\n현재 하단 거리: $viewPaddingBottom'
+                '\n소프트 키보드가 열려 있나요: ${_keyboardUtils.isKeyboardOpen}'
+                '\n소프트 키보드 높이: $viewInsetsBottom'
+                '\n화면 밀도: $devicePixelRatio'
+                '\n동적 소프트 키보드 높이: $tempKeyBoardHeight',
               ),
             ),
             Spacer(),
@@ -110,7 +110,7 @@ class _InputPageState extends State<InputPage> {
               child: TextField(
                 // keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  hintText: '请输入',
+                  hintText: 'Please input',
                 ),
               ),
             ),

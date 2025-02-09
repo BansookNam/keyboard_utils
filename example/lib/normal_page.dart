@@ -28,7 +28,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
     var padding = MediaQuery.of(context).padding;
     var viewPadding = MediaQuery.of(context).viewPadding;
 
-    String result = '显示 '
+    String result = 'View '
         '\nviewInsets.top=${viewInsets.top} '
         '\nviewInsets.bottom=${viewInsets.bottom} '
         '\npadding.top=${padding.top} '
@@ -59,7 +59,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('normal 底部安全距离$tempSafeHeight'),
+        title: Text('normal Bottom Safe Height: $tempSafeHeight'),
         centerTitle: true,
       ),
       resizeToAvoidBottomInset: false,
@@ -110,7 +110,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
           Expanded(
             child: TextField(
               decoration: const InputDecoration(
-                hintText: '请输入',
+                hintText: 'Please input',
                 border: InputBorder.none,
                 isCollapsed: true,
               ),

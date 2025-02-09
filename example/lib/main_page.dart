@@ -40,11 +40,11 @@ class MainPageState extends State<MainPage> {
           children: [
             Container(
               margin: const EdgeInsets.only(bottom: 30),
-              child: Text('当前选中的下标：$currentIndex'),
+              child: Text('Current Index:$currentIndex'),
             ),
             Container(
               margin: const EdgeInsets.only(bottom: 30),
-              child: Text('当前底部安全距离：$tempSafeHeight'),
+              child: Text('Current Bottom Safe Area:$tempSafeHeight'),
             ),
             ElevatedButton(
               onPressed: () {
@@ -59,7 +59,7 @@ class MainPageState extends State<MainPage> {
                   ),
                 );
               },
-              child: Text('跳转到${isToInputPage ? "input" : "normal"}'),
+              child: Text('Apply: ${isToInputPage ? "input" : "normal"}'),
             ),
           ],
         ),
@@ -74,8 +74,8 @@ class MainPageState extends State<MainPage> {
           });
         },
         items: barItems
-            .map((e) => BottomNavigationBarItem(
-                icon: Icon(e.iconData), label: e.label))
+            .map((e) =>
+                BottomNavigationBarItem(icon: Icon(e.iconData), label: e.label))
             .toList(),
       ),
     );
