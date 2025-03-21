@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:keyboard_utils_example/input_page.dart';
-import 'package:keyboard_utils_example/normal_page.dart';
+import 'input_page.dart';
+import 'normal_page.dart';
 
 class BarItemModel {
   String label;

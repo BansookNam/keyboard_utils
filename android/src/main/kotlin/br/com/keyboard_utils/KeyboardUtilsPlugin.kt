@@ -21,7 +21,7 @@ import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
 import android.view.Window
-import android.src.main.kotlin.br.com.keyboard_utils.utils.Utils;
+import br.com.keyboard_utils.utils.Utils;
 
 class KeyboardUtilsPlugin : FlutterPlugin, ActivityAware, EventChannel.StreamHandler {
     private var keyboardUtil: KeyboardNewUtils? = null
@@ -40,7 +40,6 @@ class KeyboardUtilsPlugin : FlutterPlugin, ActivityAware, EventChannel.StreamHan
         this.activity = activity
 
         if (this.activity != null) {
-            println("显示 KeyboardUtilsPlugin 初始化")
             keyboardUtil?.unregisterKeyboardHeightListener()
             keyboardUtil = KeyboardNewUtils()
         }
@@ -51,18 +50,6 @@ class KeyboardUtilsPlugin : FlutterPlugin, ActivityAware, EventChannel.StreamHan
         activityPluginBinding = null
         keyboardUtil?.unregisterKeyboardHeightListener()
         keyboardUtil = null
-    }
-
-    companion object {
-        @JvmStatic
-        fun registerWith(registrar: PluginRegistry.Registrar) {
-            if (registrar.activity() == null) {
-                return
-            }
-
-            val keyboardUtilsPlugin = KeyboardUtilsPlugin()
-            keyboardUtilsPlugin.setup(registrar.activity(), registrar.messenger())
-        }
     }
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
@@ -94,13 +81,11 @@ class KeyboardUtilsPlugin : FlutterPlugin, ActivityAware, EventChannel.StreamHan
     }
 
     override fun onListen(arguments: Any?, events: EventChannel.EventSink?) {
-        println("显示 原生 onListen")
         activity?.apply {
             keyboardUtil?.registerKeyboardHeightListener(
                 activity!!,
                 object : KeyboardHeightListener {
                     override fun open(height: Float) {
-                        println("显示 原生软键盘高度 height=$height")
                         val resultJSON = KeyboardOptions(isKeyboardOpen = true, height = height)
                         events?.success(resultJSON.toJson())
                     }

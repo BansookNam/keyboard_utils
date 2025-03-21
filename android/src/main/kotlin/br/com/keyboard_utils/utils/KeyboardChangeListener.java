@@ -1,4 +1,4 @@
-package android.src.main.kotlin.br.com.keyboard_utils.utils;
+package br.com.keyboard_utils.utils;
 
 
 import android.app.Activity;
@@ -97,7 +97,7 @@ public class KeyboardChangeListener implements ViewTreeObserver.OnGlobalLayoutLi
 
         keyboardHeight = screenHeight - windowBottom;
 
-        Log.d(TAG, "onGlobalLayout() called " + " screenHeight " + screenHeight + " VisibleDisplayHeight " + windowBottom);
+        //Log.d(TAG, "onGlobalLayout() called " + " screenHeight " + screenHeight + " VisibleDisplayHeight " + windowBottom);
 
         if (mKeyboardListener != null) {
             boolean currentShow = keyboardHeight > MIN_KEYBOARD_HEIGHT;
