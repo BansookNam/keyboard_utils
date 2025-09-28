@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:keyboard_utils_fork/keyboard_options.dart';
+import 'package:keyboard_utils_plugin/keyboard_options.dart';
 
 class KeyboardConfigInheritedWidget extends InheritedWidget {
-  const KeyboardConfigInheritedWidget({this.keyboardConfig, required Widget child})
-      : super(child: child);
+  const KeyboardConfigInheritedWidget({
+    this.keyboardConfig,
+    required Widget child,
+  }) : super(child: child);
 
   final KeyboardOptions? keyboardConfig;
 
@@ -12,6 +14,7 @@ class KeyboardConfigInheritedWidget extends InheritedWidget {
     return keyboardConfig != oldWidget.keyboardConfig;
   }
 
-  static KeyboardConfigInheritedWidget? of(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<KeyboardConfigInheritedWidget>();
+  static KeyboardConfigInheritedWidget? of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<KeyboardConfigInheritedWidget>();
 }

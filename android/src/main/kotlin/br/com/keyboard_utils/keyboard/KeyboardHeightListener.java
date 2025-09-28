@@ -1,4 +1,4 @@
-package br.com.keyboard_utils.keyboard;
+package com.keyboard_utils_plugin.keyboard;
 
 public interface KeyboardHeightListener {
     void open(float height);

@@ -1,7 +1,7 @@
-name: keyboard_utils_fork
+name: keyboard_utils_plugin
 description: fork from https://github.com/IsaiasSantana/keyboard_utils
-version: 1.0.1
-homepage: https://github.com/hello-coder-xu/keyboard_utils.git
+version: 1.0.0
+homepage: https://github.com/BansookNam/keyboard_utils
 
 environment:
   sdk: ^3.7.0
@@ -20,7 +20,7 @@ flutter:
   plugin:
     platforms:
       android:
-        package: br.com.keyboard_utils
+        package: com.keyboard_utils_plugin
         pluginClass: KeyboardUtilsPlugin
       ios:
         pluginClass: SwiftKeyboardUtilsPlugin

@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:keyboard_utils_fork/keyboard_utils.dart';
-import 'package:keyboard_utils_fork/keyboard_listener.dart'
+import 'package:keyboard_utils_plugin/keyboard_utils.dart';
+import 'package:keyboard_utils_plugin/keyboard_listener.dart'
     as keyboard_listener;
 
 // Sample Bloc
@@ -17,11 +17,15 @@ class KeyboardBloc {
 
   void start() {
     _idKeyboardListener = _keyboardUtils.add(
-        listener: keyboard_listener.KeyboardListener(willHideKeyboard: () {
-      _streamController.sink.add(_keyboardUtils.keyboardHeight);
-    }, willShowKeyboard: (double keyboardHeight) {
-      _streamController.sink.add(keyboardHeight);
-    }));
+      listener: keyboard_listener.KeyboardListener(
+        willHideKeyboard: () {
+          _streamController.sink.add(_keyboardUtils.keyboardHeight);
+        },
+        willShowKeyboard: (double keyboardHeight) {
+          _streamController.sink.add(keyboardHeight);
+        },
+      ),
+    );
   }
 
   void dispose() {

@@ -1,4 +1,4 @@
-package br.com.keyboard_utils.keyboard
+package com.keyboard_utils_plugin.keyboard
 
 import android.app.Activity
 import android.graphics.Rect

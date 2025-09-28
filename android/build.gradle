@@ -1,4 +1,4 @@
-group = "br.com.keyboard_utils"
+group = "com.keyboard_utils_plugin"
 version = "1.0-SNAPSHOT"
 
 buildscript {
@@ -25,7 +25,7 @@ apply plugin: "com.android.library"
 apply plugin: "kotlin-android"
 
 android {
-    namespace = "br.com.keyboard_utils"
+    namespace = "com.keyboard_utils_plugin"
 
     compileSdk = 35
 

@@ -1,10 +1,10 @@
-package br.com.keyboard_utils
+package com.keyboard_utils_plugin
 
 import android.app.Activity
-import br.com.keyboard_utils.keyboard.KeyboardHeightListener
-import br.com.keyboard_utils.keyboard.KeyboardNewUtils;
-import br.com.keyboard_utils.keyboard.KeyboardOptions;
-import br.com.keyboard_utils.utils.KeyboardConstants.Companion.CHANNEL_IDENTIFIER
+import com.keyboard_utils_plugin.keyboard.KeyboardHeightListener
+import com.keyboard_utils_plugin.keyboard.KeyboardNewUtils;
+import com.keyboard_utils_plugin.keyboard.KeyboardOptions;
+import com.keyboard_utils_plugin.utils.KeyboardConstants.Companion.CHANNEL_IDENTIFIER
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -21,7 +21,7 @@ import android.view.Display
 import android.view.View
 import android.view.ViewTreeObserver
 import android.view.Window
-import br.com.keyboard_utils.utils.Utils;
+import com.keyboard_utils_plugin.utils.Utils;
 
 class KeyboardUtilsPlugin : FlutterPlugin, ActivityAware, EventChannel.StreamHandler {
     private var keyboardUtil: KeyboardNewUtils? = null

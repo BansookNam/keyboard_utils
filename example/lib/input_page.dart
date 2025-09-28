@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:keyboard_utils_fork/keyboard_utils.dart';
-import 'package:keyboard_utils_fork/keyboard_listener.dart' as keyboard_listener;
+import 'package:keyboard_utils_plugin/keyboard_utils.dart';
+import 'package:keyboard_utils_plugin/keyboard_listener.dart'
+    as keyboard_listener;
 import 'keyboard_bloc.dart';
-
 
 class InputPage extends StatefulWidget {
   const InputPage({super.key});
@@ -49,7 +49,8 @@ class _InputPageState extends State<InputPage> {
           tempKeyBoardHeight = result;
 
           print(
-              '软键盘高度 打开 willShowKeyboard  tempKeyBoardHeight=$tempKeyBoardHeight');
+            '软键盘高度 打开 willShowKeyboard  tempKeyBoardHeight=$tempKeyBoardHeight',
+          );
           setState(() {});
         },
       ),
@@ -67,9 +68,7 @@ class _InputPageState extends State<InputPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Keyboard Utils Sample'),
-      ),
+      appBar: AppBar(title: const Text('Keyboard Utils Sample')),
       resizeToAvoidBottomInset: false,
       body: buildSampleUsingKeyboardAwareWidget(),
       floatingActionButton: FloatingActionButton(
@@ -85,9 +84,7 @@ class _InputPageState extends State<InputPage> {
     final viewPaddingBottom = MediaQuery.of(context).viewPadding.bottom;
 
     return Container(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).padding.bottom,
-      ),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom),
       child: Center(
         child: Column(
           children: <Widget>[
@@ -109,14 +106,10 @@ class _InputPageState extends State<InputPage> {
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
                 // keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  hintText: 'Please input',
-                ),
+                decoration: InputDecoration(hintText: 'Please input'),
               ),
             ),
-            Container(
-              height: tempKeyBoardHeight,
-            ),
+            Container(height: tempKeyBoardHeight),
           ],
         ),
       ),
@@ -129,19 +122,16 @@ class _InputPageState extends State<InputPage> {
       child: Column(
         children: <Widget>[
           TextField(),
-          TextField(
-            keyboardType: TextInputType.number,
-          ),
+          TextField(keyboardType: TextInputType.number),
           TextField(),
-          SizedBox(
-            height: 30,
-          ),
+          SizedBox(height: 30),
           StreamBuilder<double>(
             stream: _bloc.stream,
             builder: (BuildContext context, AsyncSnapshot<double> snapshot) {
               return Text(
-                  'is keyboard open: ${_bloc.keyboardUtils.isKeyboardOpen}\n'
-                  'Height: ${_bloc.keyboardUtils.keyboardHeight}');
+                'is keyboard open: ${_bloc.keyboardUtils.isKeyboardOpen}\n'
+                'Height: ${_bloc.keyboardUtils.keyboardHeight}',
+              );
             },
           ),
         ],

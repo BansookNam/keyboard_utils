@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:keyboard_utils_fork/keyboard_listener.dart';
-import 'package:keyboard_utils_fork/keyboard_utils.dart';
+import 'package:keyboard_utils_plugin/keyboard_listener.dart';
+import 'package:keyboard_utils_plugin/keyboard_utils.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,8 +40,9 @@ void main() {
     expect(isRemoved, true);
 
     final idTwo = keyboardUtils.add(listener: listener);
-    final isIdTwoRemoved =
-        keyboardUtils.unsubscribeListener(subscribingId: idTwo);
+    final isIdTwoRemoved = keyboardUtils.unsubscribeListener(
+      subscribingId: idTwo,
+    );
 
     expect(idTwo > idOne, true);
     expect(isIdTwoRemoved, true);
@@ -143,18 +144,18 @@ class KeyboardListenerSpy extends KeyboardListener {
   double? keyboardHeightPassed;
 
   KeyboardListenerSpy()
-      : super(willShowKeyboard: (height) {}, willHideKeyboard: () {});
+    : super(willShowKeyboard: (height) {}, willHideKeyboard: () {});
 
   @override
   Function get willHideKeyboard => () {
-        willHideKeyboardCalled = true;
-      };
+    willHideKeyboardCalled = true;
+  };
 
   @override
   Function(double p1) get willShowKeyboard => (keyboardHeight) {
-        willShowKeyboardCalled = true;
-        keyboardHeightPassed = keyboardHeight;
-      };
+    willShowKeyboardCalled = true;
+    keyboardHeightPassed = keyboardHeight;
+  };
 }
 
 class EventsChannelSpy {
@@ -171,12 +172,16 @@ class EventsChannelSpy {
 
   Future<void> sendEvent(dynamic event) {
     return _sendMessage(
-        const StandardMethodCodec().encodeSuccessEnvelope(event));
+      const StandardMethodCodec().encodeSuccessEnvelope(event),
+    );
   }
 
   Future<void> _sendMessage(ByteData data) {
     return ServicesBinding.instance.defaultBinaryMessenger
         .handlePlatformMessage(
-            eventsMethodChannel.name, data, (ByteData? data) {});
+          eventsMethodChannel.name,
+          data,
+          (ByteData? data) {},
+        );
   }
 }

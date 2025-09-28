@@ -1,4 +1,4 @@
-package br.com.keyboard_utils.utils;
+package com.keyboard_utils_plugin.utils;
 
 
 import android.app.Activity;

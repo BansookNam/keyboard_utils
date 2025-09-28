@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart' hide KeyboardListener;
-import 'package:keyboard_utils_fork/keyboard_listener.dart';
-import 'package:keyboard_utils_fork/keyboard_options.dart';
-import 'package:keyboard_utils_fork/keyboard_utils.dart';
+import 'package:keyboard_utils_plugin/keyboard_listener.dart';
+import 'package:keyboard_utils_plugin/keyboard_options.dart';
+import 'package:keyboard_utils_plugin/keyboard_utils.dart';
 
 class KeyboardAware extends StatefulWidget {
   const KeyboardAware({required this.builder});
 
   final Widget Function(
-      BuildContext context, KeyboardOptions configuracaoTeclado) builder;
+    BuildContext context,
+    KeyboardOptions configuracaoTeclado,
+  )
+  builder;
 
   @override
   State<KeyboardAware> createState() => _KeyboardAwareState();
@@ -52,8 +55,9 @@ class _KeyboardAwareState extends State<KeyboardAware> {
     return widget.builder(
       context,
       KeyboardOptions(
-          keyboardHeight: _keyboardUtils.keyboardHeight,
-          isKeyboardOpen: _keyboardUtils.isKeyboardOpen),
+        keyboardHeight: _keyboardUtils.keyboardHeight,
+        isKeyboardOpen: _keyboardUtils.isKeyboardOpen,
+      ),
     );
   }
 }
