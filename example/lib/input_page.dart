@@ -16,7 +16,7 @@ class _InputPageState extends State<InputPage> {
 
   KeyboardUtils _keyboardUtils = KeyboardUtils();
 
-  // 软键盘高度
+  // Soft keyboard height
   double tempKeyBoardHeight = 0;
 
   double tempKeyBoardToRatio = 0;
@@ -42,14 +42,14 @@ class _InputPageState extends State<InputPage> {
       listener: keyboard_listener.KeyboardListener(
         willHideKeyboard: () {
           tempKeyBoardHeight = 0;
-          print('软键盘 关闭');
+          print('Soft keyboard closed');
           setState(() {});
         },
         willShowKeyboard: (result) {
           tempKeyBoardHeight = result;
 
           print(
-            '软键盘高度 打开 willShowKeyboard  tempKeyBoardHeight=$tempKeyBoardHeight',
+            'Soft keyboard opened. willShowKeyboard tempKeyBoardHeight=$tempKeyBoardHeight',
           );
           setState(() {});
         },
@@ -78,7 +78,7 @@ class _InputPageState extends State<InputPage> {
     );
   }
 
-  /// 使用 KeyboardAware
+  /// Using KeyboardAware
   Widget buildSampleUsingKeyboardAwareWidget() {
     final viewInsetsBottom = MediaQuery.of(context).viewInsets.bottom;
     final viewPaddingBottom = MediaQuery.of(context).viewPadding.bottom;
@@ -91,13 +91,13 @@ class _InputPageState extends State<InputPage> {
             Container(
               margin: const EdgeInsets.only(bottom: 30),
               child: Text(
-                '현재 최고 안전 거리: $tempSafeTopHeight'
-                '\n현재 하단 안전 거리: $tempSafeBottomHeight'
-                '\n현재 하단 거리: $viewPaddingBottom'
-                '\n소프트 키보드가 열려 있나요: ${_keyboardUtils.isKeyboardOpen}'
-                '\n소프트 키보드 높이: $viewInsetsBottom'
-                '\n화면 밀도: $devicePixelRatio'
-                '\n동적 소프트 키보드 높이: $tempKeyBoardHeight',
+                'Current top safe area: $tempSafeTopHeight'
+                '\nCurrent bottom safe area: $tempSafeBottomHeight'
+                '\nCurrent bottom inset: $viewPaddingBottom'
+                '\nIs soft keyboard open: ${_keyboardUtils.isKeyboardOpen}'
+                '\nSoft keyboard height: $viewInsetsBottom'
+                '\nDevice pixel ratio: $devicePixelRatio'
+                '\nDynamic soft keyboard height: $tempKeyBoardHeight',
               ),
             ),
             Spacer(),
@@ -116,7 +116,7 @@ class _InputPageState extends State<InputPage> {
     );
   }
 
-  /// 使用原生监听
+  /// Using native/raw listener
   Widget buildSampleUsingRawListener() {
     return Center(
       child: Column(

@@ -11,13 +11,13 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
   List<String> message = [];
   TextEditingController controller = TextEditingController();
 
-  /// 软键盘高度(安卓oppo测试出来的高度)
+  /// Soft keyboard height (measured on an OPPO Android device)
   double keyboardHeight = 0;
 
-  /// 底部高度
+  /// Bottom content height
   double bottomContentHeight = 208;
 
-  /// 软键盘监听
+  /// Soft keyboard listener
   late int idKeyboardListener;
 
   double get tempSafeHeight => MediaQuery.of(context).padding.bottom;
@@ -75,7 +75,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
     );
   }
 
-  /// 输入框
+  /// Input box
   Widget messageView() {
     if (message.isEmpty) {
       return Container(
@@ -100,7 +100,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
     );
   }
 
-  /// 输入框
+  /// Input area
   Widget inputView() {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10),
@@ -137,7 +137,7 @@ class _NormalPageState extends State<NormalPage> with WidgetsBindingObserver {
     );
   }
 
-  /// 底部弹出-常用语视图
+  /// Bottom popup - common phrases view
   Widget bottomView() {
     double tempHeight = keyboardHeight;
 
