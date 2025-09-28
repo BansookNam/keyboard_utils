@@ -23,4 +23,4 @@ flutter:
         package: com.keyboard_utils_plugin
         pluginClass: KeyboardUtilsPlugin
       ios:
-        pluginClass: SwiftKeyboardUtilsPlugin
+        pluginClass: KeyboardUtilsPlugin

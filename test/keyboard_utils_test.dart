@@ -6,7 +6,9 @@ import 'package:keyboard_utils_plugin/keyboard_utils.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late EventsChannelSpy eventsChannelSpy = EventsChannelSpy('keyboard_utils');
+  late EventsChannelSpy eventsChannelSpy = EventsChannelSpy(
+    'keyboard_utils_plugin',
+  );
 
   late final keyboardUtils = KeyboardUtils();
 
