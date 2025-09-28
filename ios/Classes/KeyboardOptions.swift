@@ -1,6 +1,6 @@
 //
 //  KeyboardOptions.swift
-//  keyboard_utils
+//  keyboard_utils_plugin
 //
 //  Created by Isaías Santana on 27/10/19.
 //
