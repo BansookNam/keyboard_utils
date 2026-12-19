@@ -13,7 +13,7 @@ Pod::Spec.new do |s|
     s.license          = { :file => '../LICENSE' }
     s.author           = { 'keyboard_utils_plugin' => 'email@example.com' }
     s.source           = { :path => '.' }
-    s.source_files = 'Classes/**/*'
+    s.source_files = 'keyboard_utils_plugin/Sources/keyboard_utils_plugin/**/*.swift'
     s.dependency 'Flutter'
     s.platform = :ios, '12.0'
   
@@ -25,6 +25,6 @@ Pod::Spec.new do |s|
     # required reason APIs, update the PrivacyInfo.xcprivacy file to describe your
     # plugin's privacy impact, and then uncomment this line. For more information,
     # see https://developer.apple.com/documentation/bundleresources/privacy_manifest_files
-    # s.resource_bundles = {'test_plugin_privacy' => ['Resources/PrivacyInfo.xcprivacy']}
+    s.resource_bundles = {'keyboard_utils_plugin_privacy' => ['keyboard_utils_plugin/Sources/keyboard_utils_plugin/PrivacyInfo.xcprivacy']}
   end
   
