@@ -1,6 +1,6 @@
 name: keyboard_utils_plugin
 description: fork from https://github.com/IsaiasSantana/keyboard_utils
-version: 1.1.2
+version: 1.2.0
 homepage: https://github.com/BansookNam/keyboard_utils
 
 environment:

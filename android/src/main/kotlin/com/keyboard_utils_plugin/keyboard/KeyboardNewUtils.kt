@@ -20,12 +20,24 @@ class KeyboardNewUtils : ViewTreeObserver.OnGlobalLayoutListener {
         val displayMetrics = DisplayMetrics()
         activity.windowManager.defaultDisplay.getMetrics(displayMetrics)
         density = displayMetrics.density
+        registered = true
+        reported = false
         windowContentView?.viewTreeObserver?.addOnGlobalLayoutListener(this)
+        // The current state at once, not only at the next change.
+        windowContentView?.post { if (registered) onGlobalLayout() }
     }
 
     fun unregisterKeyboardHeightListener() {
+        registered = false
         windowContentView?.viewTreeObserver?.removeOnGlobalLayoutListener(this)
+        windowContentView = null
+        listener = null
     }
+
+    private var registered = false
+
+    /** Whether this registration has reported a state yet. */
+    private var reported = false
 
     override fun onGlobalLayout() {
         if (windowContentView == null) {
@@ -58,7 +70,8 @@ class KeyboardNewUtils : ViewTreeObserver.OnGlobalLayoutListener {
 //                "\nnewState=$newState "
 
 
-        if (keyboardHeight != recordKeyboardHeight) {
+        if (keyboardHeight != recordKeyboardHeight || !reported) {
+            reported = true
             recordKeyboardHeight = keyboardHeight
             val keyboardHeightDp = keyboardHeight / density
             if (keyboardOpen) {
